@@ -90,10 +90,11 @@
         </div>
 
         <div class="payment-zone">
-            <button class="pay-btn stripe-btn" onclick="payStripe()">Credit Card (Stripe)</button>
+            <button class="pay-btn coffee-btn" onclick="payCoffee()">Buy me a Coffee</button>
+            <button class="pay-btn stripe-btn" onclick="payStripe()">Credit Card Donation</button>
             <button class="pay-btn paypal-btn" onclick="payPaypal()">PayPal Me</button>
             <button class="pay-btn wallet-btn" onclick="payWeb3()">Connect Wallet (Base)</button>
-            <button class="pay-btn coffee-btn" onclick="payCoffee()">Buy me a Coffee</button>
+           
         </div>
 
     </div>
@@ -114,6 +115,10 @@
             }
         }
 
+        function payCoffee() {
+            window.open("https://buymeacoffee.com/oliverbigtree", '_blank');
+        }
+
         function payStripe() {
             window.open("https://buy.stripe.com/cNidRa3s29wWgMU6Ty7wA08", '_blank');
         }
@@ -125,10 +130,6 @@
 
         function payWeb3() {
             window.open("https://bigtreeconnection.com/gateway/donate-wallet.html", '_blank');
-        }
-
-        function payCoffee() {
-            window.open("https://buymeacoffee.com/oliverbigtree", '_blank');
         }
 
         
