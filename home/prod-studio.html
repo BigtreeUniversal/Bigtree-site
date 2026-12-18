@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bigtree Connection Prod (BTC Prod) — Many branches One Foundation</title>
+  <meta name="description" content="Music with intent since 1999. Reggae, Dub, Dancehall, World Music, and Awakening Soundz sonic exploration." />
+
+  <!-- Google Fonts: Syne (Display), Space Grotesk (Subheadings/UI), Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            grotesk: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            amber: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+            stone: {
+              950: '#0C0A09',
+              900: '#1C1917',
+              850: '#231F1D',
+              800: '#292524',
+              700: '#44403C',
+              300: '#D6D3D1',
+              200: '#E7E5E4',
+              100: '#F5F5F4',
+              50: '#FAF8F5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #1C1917;
+      --bg-light: #FAF8F5;
+      --accent: #F59E0B;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .font-grotesk {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Subtle Analog Grain Texture Overlay */
+    .analog-grain {
+      background-image: radial-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Scroll-triggered Reveal Animations with Stagger Support */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Parallax Container & Layer */
+    .parallax-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .parallax-bg {
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    /* Fullscreen Hamburger Menu Drawer Transitions */
+    .menu-overlay {
+      clip-path: circle(0% at calc(100% - 2.75rem) 2.5rem);
+      transition: clip-path 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+      pointer-events: none;
+    }
+
+    .menu-overlay.open {
+      clip-path: circle(150% at calc(100% - 2.75rem) 2.5rem);
+      pointer-events: auto;
+    }
+
+    /* Hamburger Icon Bars */
+    .hamburger-line {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    .hamburger-active .line-1 {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger-active .line-2 {
+      opacity: 0;
+    }
+
+    .hamburger-active .line-3 {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Hero Carousel Slide Transitions */
+    .hero-slide {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      transition: opacity 0.9s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.9s;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    /* Audio Visualizer Equalizer Bars */
+    @keyframes eqPulse {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+
+    .eq-bar {
+      animation: eqPulse 0.75s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.6s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; animation-duration: 0.85s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.7s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.25s; animation-duration: 0.65s; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1C1917;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #44403C;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F59E0B;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-[#1C1917] dark:bg-[#1C1917] dark:text-stone-100 antialiased selection:bg-amber-500 selection:text-stone-950">
+
+  <!-- ==================== MINIMAL TOP HEADER (HAMBURGER MENU ONLY + THEME TOGGLE) ==================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#FAF8F5]/85 dark:bg-[#1C1917]/85 backdrop-blur-md border-b border-stone-200/70 dark:border-stone-800/80">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <a href="#home" data-route="home" class="group flex items-center gap-3.5 focus:outline-none">
+        <div class="w-11 h-11 rounded-xl bg-amber-500 text-stone-950 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+          <!-- Custom Roots & Soundwave Emblem SVG -->
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4v24" />
+            <path d="M16 12c-4-4-8-4-10-2" />
+            <path d="M16 10c4-4 8-4 10-2" />
+            <path d="M16 18c-5-3-9-2-11 1" />
+            <path d="M16 17c5-3 9-2 11 1" />
+            <path d="M16 25c-4 2-7 3-10 3" />
+            <path d="M16 25c4 2 7 3 10 3" />
+            <circle cx="16" cy="5" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl tracking-tight block leading-none">
+            BTC <span class="text-amber-500">PROD</span>
+          </span>
+          <span class="font-grotesk text-[11px] uppercase tracking-[0.22em] text-stone-500 dark:text-stone-400 block mt-1">
+            Many branches One Foundation
+          </span>
+        </div>
+      </a>
+
+      <!-- Right Controls: Active Page Pill + Theme Toggle + Hamburger Trigger -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <span id="current-page-indicator" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-grotesk uppercase tracking-widest bg-stone-200/80 dark:bg-stone-800/90 text-stone-700 dark:text-amber-400 border border-stone-300/70 dark:border-stone-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="current-page-label">Home</span>
+        </span>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" class="w-11 h-11 rounded-xl flex items-center justify-center bg-stone-200/80 dark:bg-stone-800 hover:bg-amber-500 hover:text-stone-950 dark:hover:bg-amber-500 dark:hover:text-stone-950 transition-colors border border-stone-300/60 dark:border-stone-700">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke-linecap="round" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <!-- Hamburger Menu Trigger Button -->
+        <button id="hamburger-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="w-11 h-11 rounded-xl flex flex-col items-center justify-center gap-[5px] bg-stone-900 text-stone-100 dark:bg-amber-500 dark:text-stone-950 hover:opacity-90 transition-all shadow-md">
+          <span class="hamburger-line line-1 w-5 h-[2px] bg-current rounded-full"></span>
+          <span class="hamburger-line line-2 w-5 h-[2px] bg-current rounded-full"></span>
+          <span class="hamburger-line line-3 w-5 h-[2px] bg-current rounded-full"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== FULLSCREEN HAMBURGER NAVIGATION OVERLAY ==================== -->
+  <nav id="menu-overlay" aria-label="Primary Navigation" class="menu-overlay fixed inset-0 z-40 bg-[#1C1917] text-stone-100 flex flex-col justify-between pt-28 pb-10 px-6 sm:px-12 lg:px-20 overflow-y-auto">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 my-auto">
+      <!-- Navigation Links -->
+      <div class="lg:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-6">
+        <p class="font-grotesk text-xs uppercase tracking-[0.3em] text-amber-500 mb-2">Navigation Directory</p>
+
+        <a href="#home" data-route="home" class="nav-drawer-link group flex items-baseline gap-5 text-3xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight hover:text-amber-500 transition-colors">
+          <span class="font-grotesk text-sm sm:text-base text-stone-500 group-hover:text-amber-500">01</span>
+          <span>Home</span>
+        </a>
+
+        <a href="#productions" data-route="productions" class="nav-drawer-link group flex items-baseline gap-5 text-3xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight hover:text-amber-500 transition-colors">
+          <span class="font-grotesk text-sm sm:text-base text-stone-500 group-hover:text-amber-500">02</span>
+          <span>Productions</span>
+        </a>
+
+        <a href="#studio" data-route="studio" class="nav-drawer-link group flex items-baseline gap-5 text-3xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight hover:text-amber-500 transition-colors">
+          <span class="font-grotesk text-sm sm:text-base text-stone-500 group-hover:text-amber-500">03</span>
+          <span>Recording Studio</span>
+        </a>
+
+        <a href="#portal" data-route="portal" class="nav-drawer-link group flex items-baseline gap-5 text-3xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight hover:text-amber-500 transition-colors">
+          <span class="font-grotesk text-sm sm:text-base text-stone-500 group-hover:text-amber-500">04</span>
+          <span>Bigtree Portal</span>
+        </a>
+      </div>
+
+      <!-- Drawer Heritage & Studio Coordinates -->
+      <div class="lg:col-span-5 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-stone-800 pt-8 lg:pt-0 lg:pl-12 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-grotesk uppercase tracking-widest w-fit">
+          Est. 1999 • SACEM Catalog (150+ Works)
+        </div>
+        <h3 class="font-display text-2xl font-bold text-white">Bigtree Connection Prod</h3>
+        <p class="text-stone-400 text-sm sm:text-base leading-relaxed">
+          Rooted in authentic Reggae, Dub, Dancehall, and World Music vibrations for over two decades. Through <span class="text-amber-400 font-medium">BTC Prod & Awakening Soundz</span>, we build Roots Riddims &  sculpt interstitial sonic spaces and deep frequency experiences.
+        </p>
+        <div class="grid grid-cols-2 gap-4 pt-2 text-sm">
+          <div>
+            <span class="block text-xs font-grotesk uppercase tracking-wider text-stone-500">Licensing & Dubplates</span>
+            <span class="text-stone-200 font-medium">bigtreeconnectionprod@gmail.com</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Bottom Bar -->
+    <div class="max-w-7xl mx-auto w-full pt-8 border-t border-stone-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400 font-grotesk">
+      <span>"Many branches One Foundation" — Music with intent since 1999</span>
+      <div class="flex items-center gap-5">
+        <a href="#productions" data-route="productions" class="hover:text-amber-400 transition-colors">150+ SACEM Tracks</a>
+        <span>•</span>
+        <a href="#portal" data-route="portal" class="hover:text-amber-400 transition-colors">Awakening Soundz</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== GLOBAL FLOATING DUB SYNTH PLAYER BAR (ACTIVATED ON TRACK PREVIEW) ==================== -->
+ <div id="audio-player-bar" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-20 sm:w-96 z-40 translate-y-32 opacity-0 pointer-events-none transition-all duration-500 bg-stone-900/95 text-stone-100 backdrop-blur-xl border border-amber-500/40 rounded-2xl p-4 shadow-2xl">
+    <audio id="ipfs-preview-audio" preload="metadata"></audio>
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Live Equalizer Bars -->
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-end justify-center gap-1 p-2 shrink-0">
+          <span class="eq-bar w-1 bg-amber-500 rounded-full"></span>
+          <span class="eq-bar w-1 bg-amber-400 rounded-full"></span>
+          <span class="eq-bar w-1 bg-amber-500 rounded-full"></span>
+          <span class="eq-bar w-1 bg-amber-400 rounded-full"></span>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[10px] font-grotesk uppercase tracking-widest text-amber-400">BTC Dub Engine • Live Synth</p>
+          <p id="player-track-title" class="text-sm font-semibold truncate">Roots Foundation Dub</p>
+          <p id="player-track-meta" class="text-xs text-stone-400 truncate">74 BPM • SACEM Registered</p>
+        </div>
+      </div>
+      <button id="player-stop-btn" type="button" aria-label="Stop Audio Preview" class="px-3 py-2 rounded-xl bg-amber-500 text-stone-950 font-grotesk text-xs font-bold uppercase tracking-wider hover:bg-amber-400 transition-colors shrink-0">
+        Stop
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN MULTI-PAGE CONTENT VIEWPORT ==================== -->
+  <main id="app-views" class="pt-20 min-h-screen">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: HOME (#home)                                                  -->
+    <!-- ===================================================================== -->
+    <section id="page-home" class="page-view">
+
+      <!-- FULL-VIEWPORT HERO CAROUSEL SLIDER -->
+      <div id="hero-carousel" class="relative h-[88vh] min-h-[600px] max-h-[920px] w-full overflow-hidden bg-stone-950 text-stone-100">
+        <!-- Slide 1 -->
+        <div class="hero-slide active absolute inset-0" data-slide="0">
+          <div class="parallax-bg absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('https://catalog-8vk.pages.dev/assets/montarbo1.jpg');"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#1C1917]/95 via-[#1C1917]/75 to-[#1C1917]/35"></div>
+          <div class="absolute inset-0 analog-grain opacity-40"></div>
+          <div class="relative h-full max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-center">
+            <div class="max-w-3xl space-y-6">
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-grotesk text-xs uppercase tracking-[0.25em]">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                Music With Intent Since 1999
+              </div>
+              <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-white">
+                Bigtree Connection <span class="text-amber-500">Prod</span>
+              </h1>
+              <p class="font-grotesk text-xl sm:text-2xl text-amber-300/95 font-medium tracking-wide">
+                “Many branches One Foundation”
+              </p>
+              <p class="text-stone-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                A cornerstone of Reggae, Dub, Dancehall, and World Music for over two decades. Over 150 SACEM-registered works crafted with international vocalists, musicians, and sound system pioneers.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="#productions" data-route="productions" class="px-7 py-4 rounded-xl bg-amber-500 text-stone-950 font-grotesk font-bold text-sm uppercase tracking-wider hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/25">
+                  Explore 150+ Catalog
+                </a>
+                <a href="#studio" data-route="studio" class="px-7 py-4 rounded-xl bg-stone-900/80 text-white border border-stone-700 hover:border-amber-500 font-grotesk font-semibold text-sm uppercase tracking-wider transition-all backdrop-blur-md">
+                  Inside The Studio
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Awakening Soundz -->
+        <div class="hero-slide absolute inset-0" data-slide="1">
+          <div class="parallax-bg absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('https://catalog-8vk.pages.dev/assets/label_artwork.jpeg');"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#1C1917]/95 via-[#1C1917]/75 to-[#1C1917]/35"></div>
+          <div class="relative h-full max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-center">
+            <div class="max-w-3xl space-y-6">
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-grotesk text-xs uppercase tracking-[0.25em]">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                Sonic Research & Sub-Bass Architecture
+              </div>
+              <h2 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-white">
+                Awakening <span class="text-amber-500">Soundz</span>
+              </h2>
+              <p class="font-grotesk text-xl sm:text-2xl text-amber-300/95 font-medium tracking-wide">
+                Exploring the Interstitial Spaces of Sound
+              </p>
+              <p class="text-stone-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                Pushing dub science beyond convention—sculpting resonant frequencies, analog tape saturation, and meditative harmonic textures engineered for deep physical and spiritual resonance.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="#portal" data-route="portal" class="px-7 py-4 rounded-xl bg-amber-500 text-stone-950 font-grotesk font-bold text-sm uppercase tracking-wider hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/25">
+                  Enter Bigtree Portal
+                </a>
+                <a href="#productions" data-route="productions" class="px-7 py-4 rounded-xl bg-stone-900/80 text-white border border-stone-700 hover:border-amber-500 font-grotesk font-semibold text-sm uppercase tracking-wider transition-all backdrop-blur-md">
+                  Listen to Frequencies
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: International Collaborations & Analog Craft -->
+        <div class="hero-slide absolute inset-0" data-slide="2">
+          <div class="parallax-bg absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('https://catalog-8vk.pages.dev/assets/studio3.jpg');"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#1C1917]/95 via-[#1C1917]/75 to-[#1C1917]/35"></div>
+          <div class="relative h-full max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-center">
+            <div class="max-w-3xl space-y-6">
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-grotesk text-xs uppercase tracking-[0.25em]">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                Global Roots Network • Kingston • Paris • London
+              </div>
+              <h2 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-white">
+                Authentic <span class="text-amber-500">Vibrations</span>
+              </h2>
+              <p class="font-grotesk text-xl sm:text-2xl text-amber-300/95 font-medium tracking-wide">
+                27+ Years of Independent Production & Mastering
+              </p>
+              <p class="text-stone-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                From heavyweight 12-inch vinyl dubplates to worldwide sync licensing, BTC Prod unites classic Jamaican rhythm foundations with contemporary European acoustic precision.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="#studio" data-route="studio" class="px-7 py-4 rounded-xl bg-amber-500 text-stone-950 font-grotesk font-bold text-sm uppercase tracking-wider hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/25">
+                  Book A Session
+                </a>
+                <a href="#portal" data-route="portal" class="px-7 py-4 rounded-xl bg-stone-900/80 text-white border border-stone-700 hover:border-amber-500 font-grotesk font-semibold text-sm uppercase tracking-wider transition-all backdrop-blur-md">
+                  SACEM Licensing
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Prev / Next Controls & Indicators -->
+        <div class="absolute bottom-8 left-0 right-0 z-20 max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+          <!-- Slide Dots -->
+          <div class="flex items-center gap-3" role="tablist" aria-label="Hero Slides">
+            <button type="button" class="hero-dot h-2.5 w-10 rounded-full bg-amber-500 transition-all" data-target="0" aria-label="Slide 1"></button>
+            <button type="button" class="hero-dot h-2.5 w-3 rounded-full bg-stone-500/70 hover:bg-amber-400 transition-all" data-target="1" aria-label="Slide 2"></button>
+            <button type="button" class="hero-dot h-2.5 w-3 rounded-full bg-stone-500/70 hover:bg-amber-400 transition-all" data-target="2" aria-label="Slide 3"></button>
+          </div>
+
+          <!-- Prev / Next Arrows -->
+          <div class="flex items-center gap-3">
+            <button id="hero-prev" type="button" aria-label="Previous Slide" class="w-12 h-12 rounded-xl bg-stone-900/80 hover:bg-amber-500 text-white hover:text-stone-950 border border-stone-700 flex items-center justify-center transition-all backdrop-blur-md">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <button id="hero-next" type="button" aria-label="Next Slide" class="w-12 h-12 rounded-xl bg-stone-900/80 hover:bg-amber-500 text-white hover:text-stone-950 border border-stone-700 flex items-center justify-center transition-all backdrop-blur-md">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEY METRICS BAR -->
+      <div class="border-y border-stone-200 dark:border-stone-800 bg-stone-100/80 dark:bg-[#231F1D]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="reveal-up" style="transition-delay: 0ms;">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-amber-500 block">1999</span>
+            <span class="font-grotesk text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400 mt-1 block">Foundation Year</span>
+          </div>
+          <div class="reveal-up" style="transition-delay: 100ms;">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-amber-500 block">150+</span>
+            <span class="font-grotesk text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400 mt-1 block">SACEM Registered Tracks</span>
+          </div>
+          <div class="reveal-up" style="transition-delay: 200ms;">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-amber-500 block">40+</span>
+            <span class="font-grotesk text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400 mt-1 block">International Collaborations</span>
+          </div>
+          <div class="reveal-up" style="transition-delay: 300ms;">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-amber-500 block">432 / 40Hz</span>
+            <span class="font-grotesk text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400 mt-1 block">Awakening Soundz Tuning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SINGLE COLUMN WITH ALTERNATING LEFT-RIGHT STORYTELLING SECTIONS -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28 space-y-24 sm:space-y-32">
+
+        <!-- Alternating Block 1: Image Left / Narrative Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-6 reveal-up">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-stone-200 dark:border-stone-800 group">
+              <img src="https://catalog-8vk.pages.dev/assets/combi_1999.jpg" alt="Bigtree Connection Vinyl Pressing and Roots Heritage" class="w-full h-[360px] sm:h-[440px] object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-stone-950/85 backdrop-blur-md border border-stone-800 flex items-center justify-between">
+                <div>
+                  <p class="font-grotesk text-xs uppercase tracking-widest text-amber-400">Archival Roots</p>
+                  <p class="text-sm text-stone-200 font-medium">1999 — Present • Independent Label & Publishing</p>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-400 font-grotesk text-xs font-bold">SACEM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6 reveal-up" style="transition-delay: 140ms;">
+            <span class="font-grotesk text-xs uppercase tracking-[0.28em] text-amber-500 font-semibold">Our Foundation</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
+              Music with intent since 1999.
+            </h2>
+            <p class="text-stone-600 dark:text-stone-300 text-base sm:text-lg leading-relaxed">
+              BTC Prod (Bigtree Connection) has been a cornerstone of Reggae, Dub, Dancehall, and World Music for over two decades. Built on the philosophy of <em>“Many branches One Foundation”</em>, every rhythm is arranged as a living organism—connecting deep drum and bass traditions with global melodic voices.
+            </p>
+            <p class="text-stone-600 dark:text-stone-400 text-base leading-relaxed">
+              With a catalog of 150+ tracks registered with SACEM and collaborations featuring international artists across Europe, the Caribbean, and Africa, our journey remains rooted in authentic vibrations and uncompromising sonic integrity.
+            </p>
+            <div class="pt-2">
+              <a href="#productions" data-route="productions" class="inline-flex items-center gap-2.5 font-grotesk font-bold text-sm uppercase tracking-wider text-amber-600 dark:text-amber-400 hover:gap-4 transition-all">
+                <span>Browse Full Discography & Dubplates</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alternating Block 2: Narrative Left / Image Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1 space-y-6 reveal-up">
+            <span class="font-grotesk text-xs uppercase tracking-[0.28em] text-amber-500 font-semibold">Awakening Soundz</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
+              Exploring the “interstitial spaces” of sound.
+            </h2>
+            <p class="text-stone-600 dark:text-stone-300 text-base sm:text-lg leading-relaxed">
+              Through <strong>Awakening Soundz</strong>, we push the boundaries further—exploring the interstitial spaces between transient percussion, sub-harmonic weight, tape echo decay, and psychoacoustic resonance.
+            </p>
+            <p class="text-stone-600 dark:text-stone-400 text-base leading-relaxed">
+              Rather than filling every frequency band, Awakening Soundz carves intentional silence and spatial warmth so listeners experience music not merely through ears, but through chest-level pressure and meditative clarity.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button type="button" data-preview-track="Awakening Interstitial Dub" data-preview-meta="72 BPM • Sub-Bass & Tape Delay" data-preview-freq="55" class="px-6 py-3.5 rounded-xl bg-amber-500 text-stone-950 font-grotesk font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-all inline-flex items-center gap-2 shadow-md">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                <span>Trigger Live Dub Synth</span>
+              </button>
+              <a href="#portal" data-route="portal" class="px-6 py-3.5 rounded-xl border border-stone-300 dark:border-stone-700 hover:border-amber-500 font-grotesk font-semibold text-xs uppercase tracking-wider transition-colors">
+                Frequency Journal
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 order-1 lg:order-2 reveal-up" style="transition-delay: 140ms;">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-stone-200 dark:border-stone-800 group">
+              <img src="https://catalog-8vk.pages.dev/assets/wav.jpg" alt="Awakening Soundz Analog Delay and Frequency Sculpting" class="w-full h-[360px] sm:h-[440px] object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute top-4 right-4 px-3.5 py-1.5 rounded-full bg-stone-950/85 text-amber-400 border border-amber-500/30 font-grotesk text-xs uppercase tracking-widest backdrop-blur-md">
+                Sonic Architecture
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alternating Block 3: Image Left / Narrative Right (Studio & Portal Gateway) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-6 reveal-up">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-stone-200 dark:border-stone-800 group">
+              <img src="https://catalog-8vk.pages.dev/assets/btc_record.jpg" alt="BTC Recording Studio Mixing Desk and Acoustic Treatment" class="w-full h-[360px] sm:h-[440px] object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-stone-950/85 backdrop-blur-md border border-stone-800">
+                <p class="font-grotesk text-xs uppercase tracking-widest text-amber-400">BTC Recording Studio</p>
+                <p class="text-sm text-stone-200">Hybrid Analog Console • Spring Reverbs • Custom Dub Sirens</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6 reveal-up" style="transition-delay: 140ms;">
+            <span class="font-grotesk text-xs uppercase tracking-[0.28em] text-amber-500 font-semibold">Three Pillars of BTC Prod</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">
+              From Studio Tape to Global Sound Systems.
+            </h2>
+            <p class="text-stone-600 dark:text-stone-300 text-base sm:text-lg leading-relaxed">
+              Navigate directly into our three core ecosystems: explore our SACEM-certified catalog in <strong>Productions</strong>, book tracking or dub mixing in the <strong>Recording Studio</strong>, or connect for sync licensing and exclusive stems in the <strong>Bigtree Portal</strong>.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <a href="#productions" data-route="productions" class="p-4 rounded-2xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 hover:border-amber-500 transition-all group">
+                <span class="text-amber-500 font-grotesk text-xs uppercase tracking-wider block">01 • Catalog</span>
+                <span class="font-display font-bold text-lg mt-1 block group-hover:text-amber-500 transition-colors">Productions</span>
+              </a>
+              <a href="#studio" data-route="studio" class="p-4 rounded-2xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 hover:border-amber-500 transition-all group">
+                <span class="text-amber-500 font-grotesk text-xs uppercase tracking-wider block">02 • Analog</span>
+                <span class="font-display font-bold text-lg mt-1 block group-hover:text-amber-500 transition-colors">Studio</span>
+              </a>
+              <a href="#portal" data-route="portal" class="p-4 rounded-2xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 hover:border-amber-500 transition-all group">
+                <span class="text-amber-500 font-grotesk text-xs uppercase tracking-wider block">03 • Network</span>
+                <span class="font-display font-bold text-lg mt-1 block group-hover:text-amber-500 transition-colors">BTC Portal</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: PRODUCTIONS (#productions)                                    -->
+    <!-- ===================================================================== -->
+    <section id="page-productions" class="page-view hidden">
+
+      <!-- Parallax Page Header -->
+      <div class="parallax-wrapper relative py-24 sm:py-32 bg-stone-950 text-stone-100 border-b border-stone-800">
+        <div class="parallax-bg absolute inset-0 bg-cover bg-center opacity-85" style="background-image: url('montarbo1.jpg');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#1C1917]/80 via-[#1C1917]/85 to-[#1C1917]"></div>
+        <div class="relative max-w-7xl mx-auto px-5 sm:px-8 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-grotesk text-xs uppercase tracking-[0.25em]">
+            SACEM Registered Catalog • 150+ Works
+          </span>
+          <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight">
+            Productions & <span class="text-amber-500">Awakening Soundz</span>
+          </h1>
+          <p class="text-stone-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Spanning foundational Roots Reggae, heavyweight Steppers Dub, Dancehall riddims, World Music fusions, and experimental interstitial frequency compositions. Click any track to audition live synthesized dub chords & sub-bass patterns.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-24">
+
+        <!-- Filterable Catalog Section -->
+        <div class="space-y-10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold">Selected Discography & Riddim Series</h2>
+              <p class="text-stone-500 dark:text-stone-400 text-sm mt-1">All titles registered with SACEM • Available for vinyl distribution & sync licensing</p>
+            </div>
+
+            <!-- Genre Filter Pills -->
+            <div id="catalog-filters" class="flex flex-wrap gap-2">
+              <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-grotesk font-bold uppercase tracking-wider bg-amber-500 text-stone-950 transition-all">All Works</button>
+              <button type="button" data-filter="Reggae" class="filter-btn px-4 py-2 rounded-xl text-xs font-grotesk font-semibold uppercase tracking-wider bg-stone-200 dark:bg-stone-800 hover:bg-amber-500/20 transition-all">Reggae</button>
+              <button type="button" data-filter="Dub" class="filter-btn px-4 py-2 rounded-xl text-xs font-grotesk font-semibold uppercase tracking-wider bg-stone-200 dark:bg-stone-800 hover:bg-amber-500/20 transition-all">Dub</button>
+              <button type="button" data-filter="Dancehall" class="filter-btn px-4 py-2 rounded-xl text-xs font-grotesk font-semibold uppercase tracking-wider bg-stone-200 dark:bg-stone-800 hover:bg-amber-500/20 transition-all">Dancehall</button>
+              <button type="button" data-filter="world" class="filter-btn px-4 py-2 rounded-xl text-xs font-grotesk font-semibold uppercase tracking-wider bg-stone-200 dark:bg-stone-800 hover:bg-amber-500/20 transition-all">World Music</button>
+
+            </div>
+          </div>
+
+          <!-- Track Cards Grid -->
+          <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Populated cleanly via JS for instant filtering & audio synthesis hooks -->
+          </div>
+        </div>
+
+        <!-- LIGHTBOX GALLERY: VINYL PRESSINGS, SESSIONS & ARTWORK -->
+        <div class="space-y-8 pt-8 border-t border-stone-200 dark:border-stone-800">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="font-grotesk text-xs uppercase tracking-[0.25em] text-amber-500 font-semibold">Visual Archive</span>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold mt-1">Pressings, Sessions & Sound System Culture</h2>
+            </div>
+            <p class="text-xs font-grotesk uppercase tracking-wider text-stone-500 dark:text-stone-400">Click any photograph to open Lightbox</p>
+          </div>
+
+          <div id="lightbox-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Gallery Item 1 -->
+            <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 text-left focus:outline-none focus:ring-2 focus:ring-amber-500" data-index="0">
+              <img src="https://catalog-8vk.pages.dev/assets/btc_record.jpg" alt="12-Inch Dubplate Acetate Cutting" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                <span class="font-grotesk text-[11px] uppercase tracking-widest text-amber-400">Wav Mastering</span>
+                <p class="text-white font-display font-bold text-lg">Dubplate Cut</p>
+              </div>
+            </button>
+
+            <!-- Gallery Item 2 -->
+            <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 text-left focus:outline-none focus:ring-2 focus:ring-amber-500" data-index="1">
+              <img src="https://catalog-8vk.pages.dev/assets/computer.jpg" alt="Live Horn Section Recording" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                <span class="font-grotesk text-[11px] uppercase tracking-widest text-amber-400">USB - CD BOX</span>
+                <p class="text-white font-display font-bold text-lg">MASTERING Productions</p>
+              </div>
+            </button>
+
+            <!-- Gallery Item 3 -->
+            <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 text-left focus:outline-none focus:ring-2 focus:ring-amber-500" data-index="2">
+              <img src="https://catalog-8vk.pages.dev/assets/montarbo2.jpeg" alt="Awakening Soundz Modular Dub Rack" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                <span class="font-grotesk text-[11px] uppercase tracking-widest text-amber-400">MONTARBO MX24</span>
+                <p class="text-white font-display font-bold text-lg">Full Mix & Master</p>
+              </div>
+            </button>
+
+            <!-- Gallery Item 4 -->
+            <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 text-left focus:outline-none focus:ring-2 focus:ring-amber-500" data-index="3">
+              <img src="https://catalog-8vk.pages.dev/assets/akg_stand.jpeg" alt="Sound System Scoop Stack" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                <span class="font-grotesk text-[11px] uppercase tracking-widest text-amber-400">AKG CB2000 original</span>
+                <p class="text-white font-display font-bold text-lg">Vintage Recording Quality</p>
+              </div>
+            </button>
+
+            <!-- Gallery Item 5 -->
+            <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 text-left focus:outline-none focus:ring-2 focus:ring-amber-500" data-index="4">
+              <img src="https://catalog-8vk.pages.dev/assets/88keyb.jpeg" alt="International Vocalist Collaboration" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                <span class="font-grotesk text-[11px] uppercase tracking-widest text-amber-400">88T Piano Dynamic</span>
+                <p class="text-white font-display font-bold text-lg">Complete Keyboard SetUp — Keyboard Classics</p>
+              </div>
+            </button>
+
+            <!-- Gallery Item 6 -->
+            <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 text-left focus:outline-none focus:ring-2 focus:ring-amber-500" data-index="5">
+              <img src="https://catalog-8vk.pages.dev/assets/logo.webp" alt="BTC Prod 25th Anniversary Compilation" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                <span class="font-grotesk text-[11px] uppercase tracking-widest text-amber-400">BUHS INNOVATION</span>
+                <p class="text-white font-display font-bold text-lg">Sovereign software Architecture</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: RECORDING STUDIO (#studio)                                    -->
+    <!-- ===================================================================== -->
+    <section id="page-studio" class="page-view hidden">
+
+      <!-- Parallax Studio Hero -->
+      <div class="parallax-wrapper relative py-24 sm:py-32 bg-stone-950 text-stone-100 border-b border-stone-800">
+        <div class="parallax-bg absolute inset-0 bg-cover bg-center opacity-90" style="background-image: url('https://catalog-8vk.pages.dev/assets/montarbo1.jpg');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#1C1917]/75 via-[#1C1917]/85 to-[#1C1917]"></div>
+        <div class="relative max-w-7xl mx-auto px-5 sm:px-8 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-grotesk text-xs uppercase tracking-[0.25em]">
+            Analog Warmth × Digital Precision
+          </span>
+          <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight">
+            BTC <span class="text-amber-500">Recording Studio</span>
+          </h1>
+          <p class="text-stone-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Purpose-built acoustic rooms, vintage Class-A preamps, hands-on live dub mixing desks, and low-end calibrated monitoring designed specifically for Reggae, Dub, World Music, and contemporary bass-driven productions.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28 space-y-24">
+
+        <!-- Alternating Studio Section 1: Live Tracking & Control Room -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl overflow-hidden border border-stone-200 dark:border-stone-800 shadow-2xl">
+              <img src="montarbo1.jpg" alt="BTC Studio Control Room Console" class="w-full h-[360px] sm:h-[420px] object-cover" loading="lazy" />
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-6">
+            <span class="font-grotesk text-xs uppercase tracking-[0.25em] text-amber-500 font-semibold">01 • Acoustic Architecture</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold">Live Dub Mixing & Control Room</h2>
+            <p class="text-stone-600 dark:text-stone-300 leading-relaxed">
+              Our control room treats the mixing console as a musical instrument. Equipped with 32 channels of analog summing, hands-on aux sends to hardware tape echoes, spring reverbs, and custom high-pass resonant filters, engineers perform live dub mixes in real time.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-stone-700 dark:text-stone-300">
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Class-A Mic Preamps</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>RE-201 Space Echo Emulation</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Dual-18" Sub-Calibrated Monitoring</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Isolated Vocal & Horn Tracking Booth</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Alternating Studio Section 2: Outboard & Mastering -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1 space-y-6">
+            <span class="font-grotesk text-xs uppercase tracking-[0.25em] text-amber-500 font-semibold">02 • Sound System Ready</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold">Vinyl & Dubplate Mastering Suite</h2>
+            <p class="text-stone-600 dark:text-stone-300 leading-relaxed">
+              Heavy sub-bass requires surgical phase coherence and elliptical EQ control so needles stay locked in the groove on 10kW+ sound systems. We deliver dedicated Vinyl/Dubplate masters alongside high-resolution streaming masters.
+            </p>
+            <div class="grid grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800">
+                <span class="font-display font-bold text-xl text-amber-500 block">24-Bit</span>
+                <span class="text-xs text-stone-500 dark:text-stone-400">96kHz Analog Capture</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800">
+                <span class="font-display font-bold text-xl text-amber-500 block">RIAA</span>
+                <span class="text-xs text-stone-500 dark:text-stone-400">Lathe-Ready Pre-Masters</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800">
+                <span class="font-display font-bold text-xl text-amber-500 block">Remote</span>
+                <span class="text-xs text-stone-500 dark:text-stone-400">Live Streamed Mixing</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="rounded-3xl overflow-hidden border border-stone-200 dark:border-stone-800 shadow-2xl">
+              <img src="tlaudio.jpg" alt="Analog Mastering Compressors and Tape" class="w-full h-[360px] sm:h-[420px] object-cover" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+       <!-- Studio Rates & Direct Email Contact -->
+<div class="rounded-3xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 p-7 sm:p-12 shadow-xl">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+    <!-- Tarifs -->
+    <div class="lg:col-span-6 space-y-5">
+      <span class="font-grotesk text-xs uppercase tracking-[0.25em] text-amber-500 font-semibold">Studio Reservations</span>
+      <h3 class="font-display text-2xl sm:text-3xl font-bold">Book Tracking, Dub Mixing, or Mastering</h3>
+      <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">
+        Available for full-band tracking, vocal overdubs, riddim production, and remote stem dub-mixing. Engineer included with every session.
+      </p>
+      <div class="space-y-3 pt-2 text-sm">
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#1C1917] border border-stone-200 dark:border-stone-800 flex justify-between items-center">
+          <span class="font-medium">Tracking / Production Day (8h)</span>
+          <span class="font-grotesk font-bold text-amber-500">€300 / day</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#1C1917] border border-stone-200 dark:border-stone-800 flex justify-between items-center">
+          <span class="font-medium">Live Analog Dub Mix (Per Track)</span>
+          <span class="font-grotesk font-bold text-amber-500">€150 / track</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#1C1917] border border-stone-200 dark:border-stone-800 flex justify-between items-center">
+          <span class="font-medium">Vinyl & Digital Mastering</span>
+          <span class="font-grotesk font-bold text-amber-500">€75 / track</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Email Direct -->
+    <div class="lg:col-span-6">
+      <div class="rounded-2xl bg-white dark:bg-[#1C1917] border border-stone-200 dark:border-stone-800 p-7 sm:p-9 text-center space-y-5">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-500 font-grotesk text-[11px] uppercase tracking-widest">
+          Direct Booking
+        </span>
+        <h4 class="font-display text-xl sm:text-2xl font-bold">Send Us Your Project Directly</h4>
+        <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed max-w-md mx-auto">
+          Pour réserver une session, envoyez-nous un email autonome en précisant le type de prestation, vos dates souhaitées et quelques détails sur votre projet.
+        </p>
+
+        <div class="px-4 py-3 rounded-xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 font-mono text-xs sm:text-sm text-stone-800 dark:text-amber-400 select-all">
+          bigtreeconnectionprod@gmail.com
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a
+            href="mailto:bigtreeconnectionprod@gmail.com?subject=BTC%20Studio%20Inquiry&body=Hello%20BTC%20Prod%2C%0A%0AService%20%28Tracking%20%2F%20Dub%20Mix%20%2F%20Mastering%29%3A%20%0APreferred%20dates%3A%20%0AProject%20details%3A%20%0A"
+            class="px-7 py-3.5 rounded-xl bg-amber-500 text-stone-950 font-grotesk font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/20">
+            Envoyer un email
+          </a>
+          <button
+            type="button"
+            onclick="navigator.clipboard.writeText('bigtreeconnectionprod@gmail.com').then(() => { this.textContent = 'Copié !'; setTimeout(() => { this.textContent = 'Copier l’adresse'; }, 2000); })"
+            class="px-6 py-3.5 rounded-xl bg-stone-200 dark:bg-stone-800 hover:bg-amber-500/20 text-stone-800 dark:text-stone-200 font-grotesk font-semibold text-xs uppercase tracking-wider transition-colors border border-stone-300 dark:border-stone-700">
+            Copier l’adresse
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: BIGTREE PORTAL (#portal)                                      -->
+    <!-- ===================================================================== -->
+    <section id="page-portal" class="page-view hidden">
+
+      <!-- Parallax Portal Hero -->
+      <div class="parallax-wrapper relative py-24 sm:py-32 bg-stone-950 text-stone-100 border-b border-stone-800">
+        <div class="parallax-bg absolute inset-0 bg-cover bg-center opacity-95" style="background-image: url('https://catalog-8vk.pages.dev/assets/logo.webp');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#1C1917]/80 via-[#1C1917]/85 to-[#1C1917]"></div>
+        <div class="relative max-w-7xl mx-auto px-5 sm:px-8 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-grotesk text-xs uppercase tracking-[0.25em]">
+            Artists • Selectors • Sync Supervisors • Awakening Soundz
+          </span>
+          <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight">
+            Bigtree <span class="text-amber-500">Portal</span>
+          </h1>
+          <p class="text-stone-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            The central gateway connecting international vocalists, sound system operators, film/media music supervisors, and listeners exploring the interstitial frequency architecture of Awakening Soundz.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28 space-y-24">
+
+        <!-- Three Portal Access Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-8 rounded-3xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center font-display font-bold text-xl">01</div>
+            <h3 class="font-display text-2xl font-bold">SACEM Sync & Licensing</h3>
+            <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">
+              One-stop master and publishing clearance across 150+ SACEM-registered tracks, instrumental dubs, and world percussion cues for cinema, documentary, and broadcast.
+            </p>
+            <span class="inline-block font-grotesk text-xs uppercase tracking-wider text-amber-500 font-semibold">100% Cleared Masters & Publishing</span>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center font-display font-bold text-xl">02</div>
+            <h3 class="font-display text-2xl font-bold">Sound System Dubplate Vault</h3>
+            <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">
+              Exclusive un-released heavyweight mixes, custom vocal specials, and multi-track dub stems formatted for sound system selectors and live dub performers.
+            </p>
+            <span class="inline-block font-grotesk text-xs uppercase tracking-wider text-amber-500 font-semibold">24-Bit WAV + Custom Specials</span>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center font-display font-bold text-xl">03</div>
+            <h3 class="font-display text-2xl font-bold">Awakening Soundz Lab</h3>
+            <p class="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">
+              Sonic research dispatches detailing harmonic tuning, interstitial delay rhythms, spatial reverb field recordings, and psychoacoustic bass design.
+            </p>
+            <span class="inline-block font-grotesk text-xs uppercase tracking-wider text-amber-500 font-semibold">Deep Listening & Frequency Notes</span>
+          </div>
+        </div>
+
+        <!-- TESTIMONIAL CAROUSEL SLIDER -->
+        <div class="rounded-3xl bg-stone-900 text-stone-100 border border-stone-800 p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+          <div class="absolute inset-0 analog-grain opacity-30"></div>
+          <div class="relative max-w-4xl mx-auto text-center space-y-8">
+            <span class="font-grotesk text-xs uppercase tracking-[0.28em] text-amber-400">International Voices & Collaborators</span>
+
+            <div id="testimonial-container" class="min-h-[180px] flex flex-col justify-center">
+              <blockquote id="testimonial-quote" class="font-display text-xl sm:text-3xl font-semibold leading-snug text-white">
+                “Bigtree Connection Prod carries the true spirit of roots music—patient, heavyweight, and spiritually grounded. Recording with BTC felt like stepping into a timeless Kingston session with European precision.”
+              </blockquote>
+              <div class="mt-6">
+                <p id="testimonial-author" class="font-grotesk font-bold text-amber-400 text-base">Ras Elijah M.</p>
+                <p id="testimonial-role" class="text-xs uppercase tracking-widest text-stone-400 mt-0.5">Roots Vocalist & Songwriter — Kingston / London</p>
+              </div>
+            </div>
+
+            <!-- Testimonial Controls -->
+            <div class="flex items-center justify-center gap-4 pt-2">
+              <button id="testi-prev" type="button" aria-label="Previous Testimonial" class="w-11 h-11 rounded-xl bg-stone-800 hover:bg-amber-500 text-white hover:text-stone-950 flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+              </button>
+              <div id="testi-dots" class="flex items-center gap-2"></div>
+              <button id="testi-next" type="button" aria-label="Next Testimonial" class="w-11 h-11 rounded-xl bg-stone-800 hover:bg-amber-500 text-white hover:text-stone-950 flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+       <!-- Portal Access / Licensing Direct Contact -->
+        <div class="max-w-3xl mx-auto rounded-3xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 p-7 sm:p-10 text-center space-y-6">
+          <div class="space-y-2">
+            <span class="font-grotesk text-xs uppercase tracking-[0.25em] text-amber-500 font-semibold">Direct Connection</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">Request Portal Access, Stems, or Sync Clearance</h2>
+            <p class="text-stone-600 dark:text-stone-400 text-sm max-w-xl mx-auto leading-relaxed">
+              Connect directly with Bigtree Connection Prod for SACEM catalog licensing, artist collaborations, or Awakening Soundz dubplates.
+            </p>
+          </div>
+
+          <!-- Sujets acceptés (remplace le <select>) -->
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-grotesk text-stone-700 dark:text-stone-300">
+            <span class="px-3 py-1.5 rounded-full bg-white dark:bg-[#1C1917] border border-stone-200 dark:border-stone-800">SACEM Sync / Licensing</span>
+            <span class="px-3 py-1.5 rounded-full bg-white dark:bg-[#1C1917] border border-stone-200 dark:border-stone-800">Dubplate / Stem Vault</span>
+            <span class="px-3 py-1.5 rounded-full bg-white dark:bg-[#1C1917] border border-stone-200 dark:border-stone-800">Artist Collaboration</span>
+            <span class="px-3 py-1.5 rounded-full bg-white dark:bg-[#1C1917] border border-stone-200 dark:border-stone-800">Awakening Soundz Showcase</span>
+          </div>
+
+          <!-- Bloc email direct -->
+          <div class="rounded-2xl bg-white dark:bg-[#1C1917] border border-stone-200 dark:border-stone-800 p-6 space-y-4">
+            <div class="px-4 py-3 rounded-xl bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 font-mono text-xs sm:text-sm text-stone-800 dark:text-amber-400 select-all">
+              bigtreeconnectionprod@gmail.com
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="mailto:bigtreeconnectionprod@gmail.com?subject=BTC%20Portal%20Inquiry&body=Hello%20BTC%20Prod%2C%0A%0ATopic%20%28Sync%20%2F%20Dubplates%20%2F%20Collaboration%20%2F%20Booking%29%3A%20%0AOrganization%20%2F%20Artist%3A%20%0AProject%20details%3A%20%0A"
+                class="px-7 py-3.5 rounded-xl bg-amber-500 text-stone-950 font-grotesk font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/20">
+                Envoyer un email
+              </a>
+              <button
+                type="button"
+                onclick="navigator.clipboard.writeText('bigtreeconnectionprod@gmail.com').then(() => { this.textContent = 'Copié !'; setTimeout(() => { this.textContent = 'Copier l’adresse'; }, 2000); })"
+                class="px-6 py-3.5 rounded-xl bg-stone-200 dark:bg-stone-800 hover:bg-amber-500/20 text-stone-800 dark:text-stone-200 font-grotesk font-semibold text-xs uppercase tracking-wider transition-colors border border-stone-300 dark:border-stone-700">
+                Copier l’adresse
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== LIGHTBOX MODAL FOR IMAGE GALLERY ==================== -->
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image Lightbox" class="fixed inset-0 z-50 hidden bg-stone-950/95 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8">
+    <button id="lightbox-close" type="button" aria-label="Close Lightbox" class="absolute top-5 right-5 w-12 h-12 rounded-xl bg-stone-800 hover:bg-amber-500 text-white hover:text-stone-950 flex items-center justify-center transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+    </button>
+
+    <button id="lightbox-prev" type="button" aria-label="Previous Image" class="absolute left-3 sm:left-8 w-12 h-12 rounded-xl bg-stone-800/90 hover:bg-amber-500 text-white hover:text-stone-950 flex items-center justify-center transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+    </button>
+
+    <div class="max-w-4xl w-full text-center space-y-4">
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto mx-auto rounded-2xl border border-stone-800 shadow-2xl object-contain" />
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 px-2 text-stone-300">
+        <p id="lightbox-caption" class="font-display font-bold text-lg text-white"></p>
+        <span id="lightbox-counter" class="font-grotesk text-xs uppercase tracking-widest text-amber-400">1 / 6</span>
+      </div>
+    </div>
+
+    <button id="lightbox-next" type="button" aria-label="Next Image" class="absolute right-3 sm:right-8 w-12 h-12 rounded-xl bg-stone-800/90 hover:bg-amber-500 text-white hover:text-stone-950 flex items-center justify-center transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
+
+  <!-- ==================== FLOATING BACK TO TOP BUTTON ==================== -->
+  <button id="back-to-top" type="button" aria-label="Back to Top" class="fixed bottom-5 right-5 z-30 w-12 h-12 rounded-xl bg-amber-500 text-stone-950 shadow-xl shadow-amber-500/25 flex items-center justify-center opacity-0 translate-y-6 pointer-events-none hover:bg-amber-400 transition-all duration-300">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- ==================== MINIMAL SINGLE-LINE FOOTER ==================== -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 bg-[#FAF8F5] dark:bg-[#1C1917] py-7">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+      <p class="text-center sm:text-left">
+        &copy; 1999–2026 <span class="font-semibold text-stone-800 dark:text-stone-200">Bigtree Connection Prod (BTC Prod)</span> • Many branches One Foundation • SACEM
+      </p>
+
+      <!-- Social Media Icon Links -->
+      <div class="flex items-center gap-4">
+        <!-- YouTube -->
+        <a href="https://www.youtube.com/@bigtreeconnection" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-lg flex items-center justify-center bg-stone-200/70 dark:bg-stone-800/90 hover:bg-amber-500 hover:text-stone-950 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-lg flex items-center justify-center bg-stone-200/70 dark:bg-stone-800/90 hover:bg-amber-500 hover:text-stone-950 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <!-- SoundCloud -->
+        <a href="https://soundcloud.com/oliver-bigtree" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" class="w-9 h-9 rounded-lg flex items-center justify-center bg-stone-200/70 dark:bg-stone-800/90 hover:bg-amber-500 hover:text-stone-950 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.56 8.87V17h8.76c1.85-.13 3.32-1.67 3.32-3.56 0-1.97-1.6-3.57-3.57-3.57-.46 0-.9.09-1.3.25-.41-2.32-2.43-4.09-4.87-4.09-.86 0-1.67.22-2.34.84zm-2.16.92v7.21h1.08V9.79H9.4zm-2.16 1.5v5.71h1.08v-5.71H7.24zm-2.16 1.2v4.51h1.08v-4.51H5.08zm-2.16 1.35v3.16H4v-3.16H2.92zM.76 14.8v2.2h1.08v-2.2H.76z"/></svg>
+        </a>
+        <!-- Bandcamp -->
+        <a href="https://oliverbigtree.bandcamp.com/" target="_blank" rel="noopener noreferrer" aria-label="Bandcamp" class="w-9 h-9 rounded-lg flex items-center justify-center bg-stone-200/70 dark:bg-stone-800/90 hover:bg-amber-500 hover:text-stone-950 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg>
+        </a>
+        <!-- Spotify -->
+        <a href="https://open.spotify.com/intl-fr/artist/5FzRpdM9GuAXpAVW9PPlKm" target="_blank" rel="noopener noreferrer" aria-label="Spotify" class="w-9 h-9 rounded-lg flex items-center justify-center bg-stone-200/70 dark:bg-stone-800/90 hover:bg-amber-500 hover:text-stone-950 transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ARCHITECTURE ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+       * 1. DATA: CATALOG RELEASES, GALLERY ITEMS, & TESTIMONIALS
+       * ------------------------------------------------------------------ */
+      const CATALOG_TRACKS = [
+        {
+          id: 'btc-01',
+          title: 'Jah Love is too deep for words',
+          artist: 'Bigtree',
+          genre: 'Reggae',
+          year: '2017',
+          bpm: '57 bpm',
+          sacemId: 'SACEM #BTC-148',
+          freq: 55,
+          previewSrc: 'https://odd-brown-pike.myfilebase.com/ipfs/QmTyKde6wSwRCFWnuAcAmrgAUqSdBBz6KpWwZFULCm7Xbm',
+          cover: 'https://catalog-8vk.pages.dev/assets/bigtree_too-deep.jpg',
+          desc: 'Track from the Album "Jah Love is too deep for words" a Deep Roots Reggae with raw organic sound.'
+        },
+
+        {
+          id: 'btc-02',
+          title: 'Protection Dub',
+          artist: 'BTC Prod feat Oliver Sound',
+          genre: 'Dub',
+          year: '2004',
+          bpm: '75 Bpm',
+          sacemId: 'SACEM #BTC-139',
+          freq: 65.4,
+           previewSrc: 'https://odd-brown-pike.myfilebase.com/ipfs/QmVbjpvXj95WE6PkscNHJMETH4GLEnVFh4i5ZHWBzHXiaQ',
+          cover: 'https://catalog-8vk.pages.dev/assets/dub1.jpg',
+          desc: 'Track from an Authentic Dub Production early 2000s "Jungle Dub" (2004) with Shaka Dub Style and musical experiments '
+        },
+        {
+          id: 'btc-04',
+          title: 'CB 200 Dub',
+          artist: 'BTC Prod & Oliver Sound',
+          genre: 'Dub',
+          year: '2007',
+          bpm: '77Bpm',
+          sacemId: 'SACEM #BTC-144',
+          freq: 73.4,
+           previewSrc: 'https://odd-brown-pike.myfilebase.com/ipfs/QmS613j3bvUsm9fX8vh5NDEVV36e1KF8u6TLzkSVbDv6qm',
+          cover: 'https://catalog-8vk.pages.dev/assets/dub2.jpg',
+          desc: 'Track from the album "The shape of Dub to come" 2007 Pure UK Steppa eary 2000s '
+        },
+        {
+          id: 'btc-05',
+          title: 'Ethiopian Dub',
+          artist: 'BTC Prod feat Oliver Sound',
+          genre: 'Dub',
+          year: '2005',
+          bpm: '65 BPM',
+          sacemId: 'SACEM #BTC-131',
+          freq: 58.2,
+           previewSrc: 'https://odd-brown-pike.myfilebase.com/ipfs/QmYS4dD3jjukfYsG5fukRNrTARBdyrg6MtYBt86uwpM9Kh',
+          cover: 'https://catalog-8vk.pages.dev/assets/dub3.jpg',
+          desc: 'Deep instrumental track with low tempo melodica sounds from the album "Protection" 2005'
+        },
+
+         {
+          id: 'btc-06',
+          title: 'Hills of Dream',
+          artist: 'Ancient Spirit',
+          genre: 'world',
+          year: '2008',
+          bpm: '65 BPM',
+          sacemId: 'SACEM #BTC-131',
+          freq: 58.2,
+           previewSrc: 'https://odd-brown-pike.myfilebase.com/ipfs/QmQx9uuYTCCoUjU57fe4CYtef82hv1QvWwKKLKKbf2LUsF',
+          cover: 'https://catalog-8vk.pages.dev/assets/cover_ancient.jpg',
+          desc: 'Awakening first production with traditionnal sounds from the album "Echos from the Root" '
+        },
+
+        {
+          id: 'btc-07',
+          title: 'No Guns Riddim',
+          artist: 'BTC Prod',
+          genre: 'Dancehall',
+          year: '2003',
+          bpm: '70 BPM',
+          sacemId: 'SACEM #BTC-154',
+          freq: 43.6,
+           previewSrc: 'https://odd-brown-pike.myfilebase.com/ipfs/QmNb4bWR95YVnEyE8PCrptx8Tz3dNhK83GNXC2AsL3LFYy',
+          cover: 'https://catalog-8vk.pages.dev/assets/dancehall1.jpg',
+          desc: 'Pure Conscious Track from the album "Dancehall Mission" 2004 from the artist Mc Lion"'
+        }
+      ];
+
+      const GALLERY_DATA = [
+        {
+          src: 'https://catalog-8vk.pages.dev/assets/btc_record.jpg',
+          caption: '12" Acetate Dubplate Cut — Mastered for 10kW+ Sound Systems (Paris)'
+        },
+        {
+          src: 'https://catalog-8vk.pages.dev/assets/disc.jpg',
+          caption: 'Live Brass & Nyabinghi Percussion Tracking Session at BTC Studio'
+        },
+        {
+          src: 'https://catalog-8vk.pages.dev/assets/computer.jpg',
+          caption: 'Awakening Soundz Hardware Spring Reverb & Tape Delay Matrix'
+        },
+        {
+          src: 'https://catalog-8vk.pages.dev/assets/label_logo.jpg',
+          caption: 'Custom 4-Way Sub Scoop Deployment — European Dub Gathering'
+        },
+
+      ];
+
+      const TESTIMONIALS = [
+        {
+          quote: '“Bigtree Connection Prod carries the true spirit of roots music—patient, heavyweight, and spiritually grounded. Recording with BTC felt like stepping into a timeless Kingston session with European precision.”',
+          author: 'Ras Elijah M.',
+          role: 'Roots Vocalist & Songwriter — Kingston / London'
+        },
+        {
+          quote: '“When Awakening Soundz drops on a proper sound system, you feel the interstitial spaces physically move the room. Their sub-bass discipline and analog tape echoes are unmatched.”',
+          author: 'Selector Kebra-D',
+          role: 'Sound System Operator — Bristol, UK'
+        },
+        {
+          quote: '“Licensing from BTC Prod’s 150+ SACEM catalog was effortless. Authentic world music and dub textures with crystal-clear master stems and immediate clearance.”',
+          author: 'Claire Delacroix',
+          role: 'Music Supervisor — Paris Cinema & Documentary'
+        }
+      ];
+
+      /* --------------------------------------------------------------------
+       * 2. DARK / LIGHT MODE TOGGLE (DEFAULTS TO WARM DARK #1C1917)
+       * ------------------------------------------------------------------ */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+
+      function applySavedTheme() {
+        try {
+          const saved = localStorage.getItem('btc-theme');
+          if (saved === 'light') {
+            htmlEl.classList.remove('dark');
+          } else {
+            htmlEl.classList.add('dark');
+          }
+        } catch (e) {
+          htmlEl.classList.add('dark');
+        }
+      }
+
+      applySavedTheme();
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = htmlEl.classList.toggle('dark');
+        try {
+          localStorage.setItem('btc-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      /* --------------------------------------------------------------------
+       * 3. FULLSCREEN HAMBURGER MENU OVERLAY
+       * ------------------------------------------------------------------ */
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const menuOverlay = document.getElementById('menu-overlay');
+      let menuOpen = false;
+
+      function setMenuState(open) {
+        menuOpen = open;
+        hamburgerBtn.classList.toggle('hamburger-active', open);
+        hamburgerBtn.setAttribute('aria-expanded', String(open));
+        menuOverlay.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      hamburgerBtn.addEventListener('click', () => setMenuState(!menuOpen));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (menuOpen) setMenuState(false);
+          closeLightbox();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+       * 4. MULTI-PAGE HASH ROUTER (#home, #productions, #studio, #portal)
+       * ------------------------------------------------------------------ */
+      const validRoutes = ['home', 'productions', 'studio', 'portal'];
+      const pageLabelMap = {
+        home: 'Home',
+        productions: 'Productions',
+        studio: 'Recording Studio',
+        portal: 'Bigtree Portal'
+      };
+
+      function navigateToRoute(route, updateHash = true) {
+        const targetRoute = validRoutes.includes(route) ? route : 'home';
+
+        document.querySelectorAll('.page-view').forEach((section) => {
+          section.classList.add('hidden');
+        });
+
+        const activeSection = document.getElementById(`page-${targetRoute}`);
+        if (activeSection) {
+          activeSection.classList.remove('hidden');
+        }
+
+        const labelEl = document.getElementById('current-page-label');
+        if (labelEl) {
+          labelEl.textContent = pageLabelMap[targetRoute];
+        }
+
+        // Highlight active link in hamburger drawer
+        document.querySelectorAll('.nav-drawer-link').forEach((link) => {
+          const isMatch = link.getAttribute('data-route') === targetRoute;
+          link.classList.toggle('text-amber-500', isMatch);
+        });
+
+        if (updateHash && window.location.hash !== `#${targetRoute}`) {
+          history.replaceState(null, '', `#${targetRoute}`);
+        }
+
+        if (menuOpen) setMenuState(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Re-trigger scroll reveal observer for newly shown page
+        setTimeout(initScrollReveal, 80);
+      }
+
+      // Intercept all [data-route] links
+      document.addEventListener('click', (e) => {
+        const routeLink = e.target.closest('[data-route]');
+        if (routeLink) {
+          e.preventDefault();
+          const target = routeLink.getAttribute('data-route');
+          navigateToRoute(target, true);
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace('#', '');
+        navigateToRoute(hash || 'home', false);
+      });
+
+      // Initialize initial page from URL hash
+      const initialHash = window.location.hash.replace('#', '');
+      navigateToRoute(validRoutes.includes(initialHash) ? initialHash : 'home', false);
+
+      /* --------------------------------------------------------------------
+       * 5. HERO CAROUSEL SLIDER (AUTO-ROTATE, DOTS, PREV/NEXT)
+       * ------------------------------------------------------------------ */
+      const heroSlides = document.querySelectorAll('.hero-slide');
+      const heroDots = document.querySelectorAll('.hero-dot');
+      const heroCarousel = document.getElementById('hero-carousel');
+      let currentSlide = 0;
+      let heroTimer = null;
+
+      function showHeroSlide(index) {
+        currentSlide = (index + heroSlides.length) % heroSlides.length;
+        heroSlides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === currentSlide);
+        });
+        heroDots.forEach((dot, idx) => {
+          if (idx === currentSlide) {
+            dot.classList.remove('w-3', 'bg-stone-500/70');
+            dot.classList.add('w-10', 'bg-amber-500');
+          } else {
+            dot.classList.remove('w-10', 'bg-amber-500');
+            dot.classList.add('w-3', 'bg-stone-500/70');
+          }
+        });
+      }
+
+      function startHeroAutoplay() {
+        stopHeroAutoplay();
+        heroTimer = setInterval(() => showHeroSlide(currentSlide + 1), 6500);
+      }
+
+      function stopHeroAutoplay() {
+        if (heroTimer) clearInterval(heroTimer);
+      }
+
+      document.getElementById('hero-prev').addEventListener('click', () => {
+        showHeroSlide(currentSlide - 1);
+        startHeroAutoplay();
+      });
+
+      document.getElementById('hero-next').addEventListener('click', () => {
+        showHeroSlide(currentSlide + 1);
+        startHeroAutoplay();
+      });
+
+      heroDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const target = parseInt(dot.getAttribute('data-target'), 10);
+          showHeroSlide(target);
+          startHeroAutoplay();
+        });
+      });
+
+      heroCarousel.addEventListener('mouseenter', stopHeroAutoplay);
+      heroCarousel.addEventListener('mouseleave', startHeroAutoplay);
+      startHeroAutoplay();
+
+      /* --------------------------------------------------------------------
+       * 6. PRODUCTIONS CATALOG RENDERING & CATEGORY FILTERING
+       * ------------------------------------------------------------------ */
+      const catalogGrid = document.getElementById('catalog-grid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      function renderCatalog(filter = 'all') {
+        const items = filter === 'all'
+          ? CATALOG_TRACKS
+          : CATALOG_TRACKS.filter((t) => t.genre === filter);
+
+        catalogGrid.innerHTML = items.map((track, idx) => `
+          <article class="reveal-up rounded-3xl overflow-hidden bg-stone-100 dark:bg-[#231F1D] border border-stone-200 dark:border-stone-800 hover:border-amber-500/70 transition-all flex flex-col justify-between shadow-lg group" style="transition-delay: ${idx * 70}ms;">
+            <div>
+              <div class="relative h-52 overflow-hidden">
+                <img src="${track.cover}" alt="${track.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-transparent to-transparent"></div>
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-stone-950/85 text-amber-400 font-grotesk text-[11px] uppercase tracking-widest border border-amber-500/30">
+                  ${track.genre}
+                </span>
+                <span class="absolute bottom-3 left-3.5 font-grotesk text-xs text-stone-300">
+                  ${track.sacemId} • ${track.year}
+                </span>
+              </div>
+              <div class="p-6 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-xl font-bold group-hover:text-amber-500 transition-colors">${track.title}</h3>
+                  <span class="font-grotesk text-xs px-2.5 py-1 rounded-lg bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-300">${track.bpm}</span>
+                </div>
+                <p class="font-grotesk text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold">${track.artist}</p>
+                <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed pt-1">${track.desc}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <button
+                type="button"
+                data-preview-track="${track.title}"
+                data-preview-meta="${track.artist} • ${track.bpm} (${track.sacemId})"
+                data-preview-src="${track.previewSrc || ''}"
+                class="w-full py-3 px-4 rounded-xl bg-stone-900 dark:bg-stone-800 hover:bg-amber-500 dark:hover:bg-amber-500 text-white hover:text-stone-950 font-grotesk font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                <span>Preview</span>
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        initScrollReveal();
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('active', 'bg-amber-500', 'text-stone-950', 'font-bold');
+            b.classList.add('bg-stone-200', 'dark:bg-stone-800');
+          });
+          btn.classList.add('active', 'bg-amber-500', 'text-stone-950', 'font-bold');
+          btn.classList.remove('bg-stone-200', 'dark:bg-stone-800');
+          renderCatalog(btn.getAttribute('data-filter'));
+        });
+      });
+
+      renderCatalog('all');
+
+      /* --------------------------------------------------------------------
+- 7. IPFS AUDIO PREVIEW ENGINE (SAME PLAYER BAR UI)
+- ------------------------------------------------------------------ */
+const playerBar = document.getElementById('audio-player-bar');
+const playerTitle = document.getElementById('player-track-title');
+const playerMeta = document.getElementById('player-track-meta');
+const stopBtn = document.getElementById('player-stop-btn');
+const ipfsAudio = document.getElementById('ipfs-preview-audio');
+
+function showPlayerBar(title, meta) {
+  playerTitle.textContent = title;
+  playerMeta.textContent = meta;
+  playerBar.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+}
+
+function hidePlayerBar() {
+  playerBar.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+}
+
+function stopIpfsPreview() {
+  if (ipfsAudio) {
+    ipfsAudio.pause();
+    ipfsAudio.removeAttribute('src');
+    ipfsAudio.load();
+  }
+  hidePlayerBar();
+}
+
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-preview-track]');
+  if (!trigger) return;
+
+  const title = trigger.getAttribute('data-preview-track') || 'Untitled Track';
+  const meta = trigger.getAttribute('data-preview-meta') || 'IPFS Stream';
+  const src = trigger.getAttribute('data-preview-src');
+
+  if (!src || !ipfsAudio) return;
+
+  showPlayerBar(title, meta);
+  ipfsAudio.src = src;
+  ipfsAudio.play().catch(() => {
+    playerMeta.textContent = `${meta} · Lecture bloquée ou passerelle lente`;
+  });
+});
+
+if (ipfsAudio) {
+  ipfsAudio.addEventListener('ended', () => {
+    hidePlayerBar();
+  });
+
+  ipfsAudio.addEventListener('error', () => {
+    if (ipfsAudio.getAttribute('src')) {
+      playerMeta.textContent = 'Erreur de chargement sur la passerelle IPFS';
+    }
+  });
+}
+
+if (stopBtn) {
+  stopBtn.addEventListener('click', stopIpfsPreview);
+}
+
+      /* --------------------------------------------------------------------
+       * 8. IMAGE LIGHTBOX GALLERY
+       * ------------------------------------------------------------------ */
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      let currentLightboxIdx = 0;
+
+      function openLightbox(index) {
+        currentLightboxIdx = (index + GALLERY_DATA.length) % GALLERY_DATA.length;
+        const item = GALLERY_DATA[currentLightboxIdx];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.caption;
+        lightboxCaption.textContent = item.caption;
+        lightboxCounter.textContent = `${currentLightboxIdx + 1} / ${GALLERY_DATA.length}`;
+        lightboxModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lightboxModal.classList.contains('hidden')) {
+          lightboxModal.classList.add('hidden');
+          document.body.style.overflow = menuOpen ? 'hidden' : '';
+        }
+      }
+
+      document.querySelectorAll('.gallery-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-index'), 10);
+          openLightbox(idx);
+        });
+      });
+
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => openLightbox(currentLightboxIdx - 1));
+      document.getElementById('lightbox-next').addEventListener('click', () => openLightbox(currentLightboxIdx + 1));
+
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightboxModal.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') openLightbox(currentLightboxIdx - 1);
+          if (e.key === 'ArrowRight') openLightbox(currentLightboxIdx + 1);
+        }
+      });
+
+      /* --------------------------------------------------------------------
+       * 9. TESTIMONIAL CAROUSEL SLIDER (BIGTREE PORTAL)
+       * ------------------------------------------------------------------ */
+      let currentTesti = 0;
+      const testiQuote = document.getElementById('testimonial-quote');
+      const testiAuthor = document.getElementById('testimonial-author');
+      const testiRole = document.getElementById('testimonial-role');
+      const testiDotsWrap = document.getElementById('testi-dots');
+
+      function renderTestimonial(idx) {
+        currentTesti = (idx + TESTIMONIALS.length) % TESTIMONIALS.length;
+        const item = TESTIMONIALS[currentTesti];
+        testiQuote.textContent = item.quote;
+        testiAuthor.textContent = item.author;
+        testiRole.textContent = item.role;
+
+        testiDotsWrap.innerHTML = TESTIMONIALS.map((_, i) => `
+          <button type="button" aria-label="Testimonial ${i + 1}" data-testi-dot="${i}"
+            class="h-2 rounded-full transition-all ${i === currentTesti ? 'w-8 bg-amber-500' : 'w-2 bg-stone-600 hover:bg-amber-400'}">
+          </button>
+        `).join('');
+      }
+
+      document.getElementById('testi-prev').addEventListener('click', () => renderTestimonial(currentTesti - 1));
+      document.getElementById('testi-next').addEventListener('click', () => renderTestimonial(currentTesti + 1));
+      testiDotsWrap.addEventListener('click', (e) => {
+        const dot = e.target.closest('[data-testi-dot]');
+        if (dot) renderTestimonial(parseInt(dot.getAttribute('data-testi-dot'), 10));
+      });
+
+      renderTestimonial(0);
+
+      /* --------------------------------------------------------------------
+       * 10. STUDIO & PORTAL FORM SUBMISSIONS (NO alert() USED)
+       * ------------------------------------------------------------------ */
+      const studioForm = document.getElementById('studio-booking-form');
+      if (studioForm) {
+        studioForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('studio-name').value.trim();
+          const service = document.getElementById('studio-service').value;
+          const feedback = document.getElementById('studio-form-feedback');
+          feedback.textContent = `Thank you, ${name}. Your inquiry for "${service}" has been logged with BTC Recording Studio. Our head engineer will respond within 24 hours.`;
+          feedback.classList.remove('hidden');
+          studioForm.reset();
+        });
+      }
+
+      const portalForm = document.getElementById('portal-contact-form');
+      if (portalForm) {
+        portalForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('portal-name').value.trim();
+          const topic = document.getElementById('portal-topic').value;
+          const feedback = document.getElementById('portal-form-feedback');
+          feedback.textContent = `Respect, ${name}. Your dispatch regarding "${topic}" has been routed to the Bigtree Connection Prod desk.`;
+          feedback.classList.remove('hidden');
+          portalForm.reset();
+        });
+      }
+
+      /* --------------------------------------------------------------------
+       * 11. PARALLAX SCROLLING + BACK TO TOP BUTTON + SCROLL REVEAL
+       * ------------------------------------------------------------------ */
+      const backToTopBtn = document.getElementById('back-to-top');
+      let ticking = false;
+
+      function onScrollEffects() {
+        const scrollY = window.scrollY;
+
+        // Back to Top visibility
+        if (scrollY > 420) {
+          backToTopBtn.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+        }
+
+        // Subtle Parallax offset on active hero/banner backgrounds
+        document.querySelectorAll('.parallax-bg').forEach((bg) => {
+          const rect = bg.parentElement.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < window.innerHeight) {
+            const offset = rect.top * -0.18;
+            bg.style.transform = `translate3d(0, ${offset}px, 0) scale(1.06)`;
+          }
+        });
+
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(onScrollEffects);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function initScrollReveal() {
+        const revealEls = document.querySelectorAll('.reveal-up');
+        if (!('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach((el) => observer.observe(el));
+      }
+
+      initScrollReveal();
+      onScrollEffects();
+    })();
+  </script>
+</body>
+</html>
